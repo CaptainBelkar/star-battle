@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>SB engine bench</title></head>
+<body style="font:13px monospace;background:#111;color:#ddd;padding:12px">
+<pre id="out">ready</pre>
+<script src="engine.js"></script>
+<script>
+window.bench = function (N, S, count, budget, maxAttempts) {
+  const rows = [];
+  const times = [];
+  let unique = 0, failed = 0, totalMs = 0, attemptsTotal = 0;
+  for (let k = 0; k < count; k++) {
+    const seed = (Math.random() * 4294967296) >>> 0;
+    const rng = SB.mulberry32(seed);
+    const t = performance.now();
+    const p = SB.generatePuzzle(N, S, rng, {
+      budgetMs: budget == null ? 1500 : budget,
+      maxAttempts: maxAttempts || 300
+    });
+    const ms = performance.now() - t;
+    totalMs += ms;
+    times.push(Math.round(ms));
+    if (!p) { failed++; continue; }
+    if (p.unique) unique++;
+    attemptsTotal += p.attempts;
+    rows.push({ ms: Math.round(ms), unique: p.unique, attempts: p.attempts, genMs: p.ms });
+  }
+  return {
+    N, S, count, unique, failed,
+    avgMs: Math.round(totalMs / count),
+    maxMs: Math.max.apply(null, times),
+    avgAttempts: Math.round(attemptsTotal / Math.max(1, rows.length)),
+    rows
+  };
+};
+window.checkSolver = function (N, S, count) {
+  // generate puzzles and verify the solver's unique count matches expectations
+  const out = [];
+  for (let k = 0; k < count; k++) {
+    const seed = (Math.random() * 4294967296) >>> 0;
+    const p = SB.generatePuzzle(N, S, SB.mulberry32(seed), { budgetMs: 1500, maxAttempts: 300 });
+    if (!p) { out.push('genfail'); continue; }
+    const c = SB.countSolutions(p.N, p.S, p.regions, 3, 400000);
+    const v = SB.validate(p.N, p.S, p.regions, p.solution);
+    out.push({ unique: p.unique, count: c, valid: v });
+  }
+  return out;
+};
+document.getElementById('out').textContent = 'engine loaded';
+</script>
+</body>
+</html>

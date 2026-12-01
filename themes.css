@@ -1,0 +1,152 @@
+/* Night uses the defaults in styles.css. All schemes share the same state styles. */
+
+body:is(.theme-daylight, .theme-slate, .theme-mint, .theme-sepia) {
+  color-scheme: light;
+  --accent-ink: #fff;
+  --control-brd: #6b7585;
+  --switch-off: #677182;
+  --danger: #a32342;
+  --daily-ready: #19633e;
+  --scrim: rgb(23 29 39 / 0.50);
+  --shadow: rgb(23 29 39 / 0.24);
+  /* Light lines inside the board, with a dark outer frame. */
+  --board-grid: rgb(255 255 255 / 0.34);
+  --region-line: rgb(255 255 255 / 0.78);
+  --board-edge: #202733;
+}
+
+body.theme-daylight {
+  --bg: #eef1f7;
+  --text: #101420;
+  --muted: #485367;
+  --accent-rgb: 126 83 9;
+  --sheet-bg: #fff;
+  --panel: rgb(16 20 32 / 0.05);
+  --panel-brd: rgb(16 20 32 / 0.19);
+  --board-bg: #273345;
+  --board-star-rgb: 255 218 117;
+  --rs: 66%; --rl: 56%; --ra: 0.24;
+  background-image: linear-gradient(180deg, #f6f8fc, #e7ebf2);
+}
+
+body.theme-ocean {
+  --bg: #061522;
+  --text: #dbeefb;
+  --muted: #a0bdd0;
+  --accent-rgb: 55 214 224;
+  --sheet-bg: #102535;
+  --panel: rgb(120 200 255 / 0.07);
+  --panel-brd: rgb(140 210 255 / 0.20);
+  --board-bg: #091d2b;
+  --board-grid: rgb(181 225 250 / 0.28);
+  --region-line: rgb(196 233 255 / 0.74);
+  --hue-shift: 150; --rs: 72%; --rl: 62%;
+  background-image: radial-gradient(120% 90% at 50% -10%, #0c3147, #061826 50%, #041019);
+}
+
+body.theme-forest {
+  --bg: #07130c;
+  --text: #e4f3e6;
+  --muted: #a2bfa4;
+  --accent-rgb: 155 214 90;
+  --sheet-bg: #13251b;
+  --panel: rgb(160 220 160 / 0.07);
+  --panel-brd: rgb(180 230 180 / 0.20);
+  --board-bg: #14251d;
+  --board-grid: rgb(205 238 200 / 0.27);
+  --region-line: rgb(218 242 213 / 0.74);
+  --hue-shift: -60; --rs: 62%; --rl: 60%;
+  background-image: radial-gradient(120% 90% at 50% -10%, #123021, #0a1c12 50%, #06120b);
+}
+
+body.theme-sunset {
+  --bg: #190d12;
+  --text: #fbe9e2;
+  --muted: #d7b0a7;
+  --accent-rgb: 255 157 92;
+  --sheet-bg: #2a1a1e;
+  --panel: rgb(255 180 140 / 0.08);
+  --panel-brd: rgb(255 200 170 / 0.21);
+  --board-bg: #261622;
+  --board-star-rgb: 255 184 133;
+  --board-grid: rgb(255 220 205 / 0.28);
+  --region-line: rgb(255 224 210 / 0.74);
+  --hue-shift: 85; --rs: 75%; --rl: 62%;
+  background-image: radial-gradient(120% 90% at 50% -10%, #3a1d24, #1d0f14 50%, #140a0e);
+}
+
+body.theme-mono {
+  --bg: #0e0e10;
+  --text: #ececec;
+  --muted: #b2b2b8;
+  --accent-rgb: 232 232 234;
+  --sheet-bg: #1c1c1f;
+  --switch-off: #727276;
+  --control-brd: #838387;
+  --board-bg: #161616;
+  --board-grid: rgb(240 240 240 / 0.26);
+  --region-line: rgb(247 247 247 / 0.73);
+  --board-mark: #e8e8e8;
+  --board-auto-mark: #b9b9b9;
+  background-image: radial-gradient(120% 90% at 50% -10%, #202024, #121215 50%, #0c0c0e);
+}
+.theme-mono:not(.colorblind) .cell { --tint: hsl(0 0% var(--mono-shade)); }
+
+body.theme-candy {
+  --bg: #150a1e;
+  --text: #fbe9fb;
+  --muted: #d9b3df;
+  --accent-rgb: 255 143 218;
+  --sheet-bg: #281631;
+  --panel: rgb(255 160 230 / 0.08);
+  --panel-brd: rgb(255 190 240 / 0.21);
+  --board-bg: #21112d;
+  --board-star-rgb: 255 179 233;
+  --board-grid: rgb(255 219 246 / 0.28);
+  --region-line: rgb(255 227 248 / 0.74);
+  --hue-shift: 40; --rs: 90%; --rl: 68%; --ra: 0.30;
+  background-image: radial-gradient(120% 90% at 50% -10%, #341246, #1b0d28 50%, #120818);
+}
+
+body.theme-slate {
+  --bg: #eef0f4;
+  --text: #1c2330;
+  --muted: #505b6e;
+  --accent-rgb: 53 87 127;
+  --sheet-bg: #f9fbff;
+  --panel: rgb(28 35 48 / 0.05);
+  --panel-brd: rgb(28 35 48 / 0.19);
+  --board-bg: #24344b;
+  --board-star-rgb: 166 210 255;
+  --hue-shift: -12; --rs: 48%; --rl: 59%; --ra: 0.25;
+  background-image: linear-gradient(180deg, #f4f5f8, #e8ebf0);
+}
+
+body.theme-mint {
+  --bg: #e9f4ee;
+  --text: #13261c;
+  --muted: #405d4d;
+  --accent-rgb: 25 105 71;
+  --sheet-bg: #f4fbf6;
+  --panel: rgb(19 38 28 / 0.05);
+  --panel-brd: rgb(19 38 28 / 0.19);
+  --board-bg: #193329;
+  --board-star-rgb: 158 241 185;
+  --hue-shift: -38; --rs: 61%; --rl: 56%; --ra: 0.24;
+  background-image: linear-gradient(180deg, #f0f9f3, #e2f0e8);
+}
+
+body.theme-sepia {
+  --bg: #f3ecdf;
+  --text: #2c2416;
+  --muted: #635439;
+  --accent-rgb: 129 88 36;
+  --sheet-bg: #faf5ea;
+  --panel: rgb(44 36 22 / 0.06);
+  --panel-brd: rgb(44 36 22 / 0.19);
+  --danger: #9b3329;
+  --board-bg: #332719;
+  --board-star-rgb: 255 197 129;
+  --hue-shift: 18; --rs: 50%; --rl: 58%; --ra: 0.25;
+  background-image: linear-gradient(180deg, #f8f2e6, #efe6d4);
+}
