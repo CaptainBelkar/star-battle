@@ -2,15 +2,15 @@
 'use strict';
 
 const PREFIX = 'starbattle-shell:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'v31';
+const CACHE = PREFIX + 'v32';
 const SHELL = [
   './',
   './index.html',
-  './styles.css?v=29',
+  './styles.css?v=32',
   './themes.css',
-  './app.js?v=31',
+  './app.js?v=32',
   './engine.js?v=28',
-  './i18n.js?v=31',
+  './i18n.js?v=32',
   './online-config.js',
   './supabase-client.js?v=28',
   './cloud-save.js?v=28',
