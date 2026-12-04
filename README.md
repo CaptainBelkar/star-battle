@@ -19,7 +19,7 @@ New **Hard** puzzles can be solved using the game's standard deductions. New **E
 - **Tap or click:** empty → ✕ → ★ → empty. Hold to place a ★ directly.
 - **Drag:** start on an empty cell to add ✕, or on a ✕ to erase them. Each stroke is one **Undo**.
 - **Zoom on touchscreens:** pinch to zoom, move two fingers to pan, and tap **1×** to fit the board again.
-- **Keyboard:** use the arrow keys to move, **Space** or **Enter** to cycle, **X** to toggle ✕, **S** to place ★, **H** for a hint, and **Z/Y** to undo or repeat. **Ctrl/⌘+Z** and **Ctrl/⌘+Shift+Z** also work during play.
+- **Keyboard:** focus a cell or hover over it. Use the arrow keys to move, **Space** or **Enter** to cycle, **X** to toggle ✕, **S** to toggle ★, **H** for a hint, and **Z/Y** to undo or repeat. **Ctrl/⌘+Z** and **Ctrl/⌘+Shift+Z** also work during play.
 - **Hint:** spend one credit to see where to look. Select **Explain** for the reasoning and **Apply** if you want the game to make the move. You start with three credits shared across difficulties. Each first solve earns **+1** on Easy, Medium or Hard, **+2** on Expert or Master, or **+3** for Daily. Practice and repeat solves do not earn credits.
 - **More:** start a new puzzle or reset the current board. Undoing a reset restores both the board and the timer.
 
@@ -41,7 +41,7 @@ New **Hard** puzzles can be solved using the game's standard deductions. New **E
 - **Касание или щелчок левой кнопкой:** пусто → ✕ → ★ → пусто. Чтобы сразу поставить ★, удерживайте палец или левую кнопку мыши над клеткой.
 - **Крестики жестом:** ведите пальцем или курсором с зажатой левой кнопкой. Начните с пустой клетки, чтобы ставить ✕, или с клетки с крестиком, чтобы стирать крестики. Одно нажатие **Отменить** отменяет весь жест.
 - **Масштаб на сенсорном экране:** сводите или разводите два пальца, чтобы изменить масштаб, и ведите ими вместе, чтобы сдвинуть увеличенное поле. Кнопка **1×** снова показывает всё поле.
-- **Клавиатура:** стрелки выбирают клетку, **Пробел** или **Enter** меняют знак, **X** ставит или убирает ✕, **S** ставит ★, **H** открывает подсказку, **Z/Y** отменяют и возвращают ход.
+- **Клавиатура:** выберите клетку или наведите на неё курсор. Стрелки выбирают клетку, **Пробел** или **Enter** меняют знак, **X** ставит или убирает ✕, **S** ставит или убирает ★, **H** открывает подсказку, **Z/Y** отменяют и возвращают ход.
 - **Подсказка:** нажмите, чтобы потратить одну подсказку и увидеть, куда смотреть. **Объяснить** раскрывает причину, а **Применить** выполняет подсказанный ход, если вы этого хотите. В начале у вас три подсказки на все уровни. За первое решение головоломки вы получаете **+1** на лёгком, среднем или сложном уровне, **+2** на уровнях «Эксперт» и «Мастер» или **+3** за задачу дня. Тренировка и повторные решения подсказок не дают.
 - В меню **Ещё** можно начать новую головоломку или сбросить текущую. После сброса кнопка **Отменить** возвращает и поле, и время.
 - В **Настройках** можно выбрать язык (**Language / Язык**) и цветовую схему, включить счётчики ★ или скрыть таймер. В **Статистике** видны число решённых задач, рекорды без подсказок и серии решений задач дня.

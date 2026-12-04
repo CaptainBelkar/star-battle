@@ -70,6 +70,7 @@
   let lastTick = performance.now();
   let tickCount = 0;
   let press = null;
+  let hoveredCell = null;
   let audioCtx = null;
   const fingers = new Map();
   const boardZoom = { scale: 1, x: 0, y: 0 };
@@ -762,17 +763,19 @@
     else { game.cells[i] = 2; afterMove('mark'); }                           // empty (or auto) -> note
   }
 
-  function placeStar(i) {
+  function placeStar(i, toggle = false) {
     if (!game || game.solved || !canEditCell(i)) return;
-    if (game.cells[i] === 1) return;                                          // already a star
+    const wasStar = game.cells[i] === 1;
+    if (wasStar && !toggle) return;
     pushUndo();
-    game.cells[i] = 1; afterMove('star');
+    game.cells[i] = wasStar ? 0 : 1;
+    afterMove(wasStar ? 'clear' : 'star');
   }
 
   function doMark(i) {
     if (!game || game.solved || generating || !canEditCell(i)) return;
     const st = game.cells[i];
-    if (st === 1 || st === 3) return;
+    if (st === 3) return;
     const next = st === 2 ? 0 : 2;
     pushUndo();
     game.cells[i] = next;
@@ -892,7 +895,15 @@
   function renderHintStage() {
     const explained = hintPreview.targets.length > 0;
     hintPanel.hidden = false;
-    $('#hintText').textContent = explained ? hintPreview.why() : hintPreview.look() + ' ' + t('hintUsed');
+    const text = $('#hintText');
+    if (explained) {
+      const value = hintPreview.changes[0][1];
+      const symbol = value === 1 ? '★' : '✕';
+      text.textContent = (value ? t('hintAction', { symbol }) + ' ' : '') + hintPreview.why();
+    } else {
+      text.textContent = hintPreview.look() + ' ' + t('hintUsed');
+    }
+    text.scrollTop = 0;
     $('#btnExplainHint').hidden = explained;
     $('#btnApplyHint').hidden = !explained;
     return explained;
@@ -901,6 +912,8 @@
   function showHintStage() {
     const explained = renderHintStage();
     render();
+    // Keep Enter and Space on the hint controls until the mouse moves again.
+    hoveredCell = null;
     $(explained ? '#btnApplyHint' : '#btnExplainHint').focus({ preventScroll: true });
   }
 
@@ -1101,6 +1114,7 @@
 
   boardViewport.addEventListener('pointerdown', function (e) {
     if (!game || generating || !modalEl.hidden || e.button !== 0) return;
+    if (e.pointerType !== 'mouse') hoveredCell = null;
     const point = { x: e.clientX, y: e.clientY };
     if (e.pointerType === 'touch') {
       if (press && !fingers.has(press.id)) return;
@@ -1156,7 +1170,17 @@
     if (!fingers.has(e.pointerId)) capturePointer(e.pointerId);
   });
 
+  function trackHover(e) {
+    if (e.pointerType === 'mouse') hoveredCell = e.target.closest('.cell');
+  }
+
+  boardViewport.addEventListener('pointerover', trackHover);
+  boardViewport.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse') hoveredCell = null;
+  });
+
   boardViewport.addEventListener('pointermove', function (e) {
+    trackHover(e);
     if (fingers.has(e.pointerId)) {
       fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pinch && fingers.size >= 2) movePinch();
@@ -1225,7 +1249,7 @@
 
   const boardKeys = new Map([
     [' ', applyTapCycle], ['enter', applyTapCycle], ['x', doMark],
-    ['s', placeStar], ['z', undo], ['y', redo], ['h', useHint]
+    ['s', i => placeStar(i, true)], ['z', undo], ['y', redo], ['h', useHint]
   ]);
 
   function shortcutKey(event) {
@@ -1234,10 +1258,12 @@
     return /[\u0400-\u04ff]/.test(key) && /^Key[A-Z]$/.test(event.code) ? event.code.slice(3).toLowerCase() : key;
   }
 
-  board.addEventListener('keydown', function (e) {
-    const el = e.target.closest ? e.target.closest('.cell') : null;
-    if (!el || !game || !modalEl.hidden || generating || press || pinch || e.defaultPrevented ||
-        e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  function handleBoardKey(e) {
+    if (press || pinch) return;
+    const focused = e.target.closest?.('.cell');
+    const hovered = hoveredCell?.isConnected ? hoveredCell : null;
+    const el = hovered || focused;
+    if (!el) return;
     const i = Number(el.dataset.i);
     const N = game.N;
     let ni = i;
@@ -1249,13 +1275,18 @@
       const action = boardKeys.get(shortcutKey(e));
       if (!action) return;
       e.preventDefault();
-      if (!e.repeat) action(i);
+      if (!e.repeat) {
+        if (hovered && hovered !== focused) selectCell(i, true);
+        action(i);
+      }
       return;
     }
     e.preventDefault();
+    // Subsequent shortcuts follow arrow-key navigation until the mouse moves again.
+    hoveredCell = null;
     selectCell(ni, true);
     revealCell(cellEls[ni]);
-  });
+  }
 
   /* ------------------------------ practice ---------------------------- */
   function startPractice() {
@@ -1426,6 +1457,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.isComposing) return;
+    if (e.key === 'Tab') hoveredCell = null;
     if (e.key === 'Escape') {
       if (!modalEl.hidden) closeModal();
       else if (practice) { leavePractice(); focusSelectedCell(); }
@@ -1444,9 +1476,11 @@
       }
       return;
     }
-    if (!game || game.solved || generating || (!e.ctrlKey && !e.metaKey) || e.altKey) return;
+    if (!game || generating || e.altKey) return;
     const target = e.target;
-    if (target.isContentEditable || (target.matches && target.matches('input, textarea, select'))) return;
+    if (target.isContentEditable || target.closest?.('input, textarea, select')) return;
+    if (!e.ctrlKey && !e.metaKey) { handleBoardKey(e); return; }
+    if (game.solved) return;
     const key = shortcutKey(e);
     const undoing = key === 'z' && !e.shiftKey;
     const repeating = (key === 'z' && e.shiftKey) || (key === 'y' && !e.shiftKey);
@@ -1861,7 +1895,7 @@
     if (window.ResizeObserver) {
       try { new ResizeObserver(layoutBoard).observe(boardWrap); } catch (e) { /* ignore */ }
     }
-    window.addEventListener('blur', cancelPending);
+    window.addEventListener('blur', function () { hoveredCell = null; cancelPending(); });
     function saveBeforeLeaving() {
       cancelPending();
       persist();

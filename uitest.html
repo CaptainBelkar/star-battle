@@ -59,18 +59,20 @@
   </main>
 
   <aside class="side">
+  <div class="board-feedback">
   <div class="statusline" id="status" role="status"></div>
   <div class="star-counters" id="starCounters" role="status" aria-label="Stars needed for the selected cell’s groups" data-i18n-label="countersLabel" hidden>
     <span></span><span></span><span></span>
   </div>
   <section class="coach" id="hintPanel" aria-label="Puzzle hint" data-i18n-label="hintPanel" hidden>
-    <p id="hintText" aria-live="polite"></p>
+    <p id="hintText" aria-live="polite" tabindex="0"></p>
     <div class="coach-actions">
       <button class="btn" id="btnDismissHint" data-i18n="dismiss">Dismiss</button>
       <button class="btn primary" id="btnExplainHint" data-i18n="explain">Explain</button>
       <button class="btn primary" id="btnApplyHint" data-i18n="apply" hidden>Apply</button>
     </div>
   </section>
+  </div>
   <section class="coach" id="practicePanel" aria-label="Practice" data-i18n-label="practice" hidden>
     <p id="practiceText" aria-live="polite"></p>
     <div class="coach-actions"><button class="btn" id="btnExitPractice">Exit practice</button></div>
